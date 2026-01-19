@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Tour Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        slate: {
+                            50: '#f8fafc',
+                            850: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fcfdff;
+        }
+
+        .watermark-number {
+            font-family: 'Playfair Display', serif;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+
+<body class="text-slate-600 antialiased selection:bg-slate-200">
+
+    <!-- BACKGROUND LAYER START -->
+    <!-- z-index set to -20 to push it way back -->
+    <div class="fixed inset-0 -z-20 grid grid-cols-2 grid-rows-2 h-screen w-screen pointer-events-none overflow-hidden">
+
+        <!-- Image 1: Cebu IT Park / High Tech -->
+        <div class="relative w-full h-full border-r border-b border-white/20">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop"
+                alt="Modern IT Building"
+                class="w-full h-full object-cover">
+        </div>
+
+        <!-- Image 2: Kawasan Falls (Nature) -->
+        <div class="relative w-full h-full border-l border-b border-white/20">
+            <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=2070&auto=format&fit=crop"
+                alt="Kawasan Falls Cebu"
+                class="w-full h-full object-cover">
+        </div>
+
+        <!-- Image 3: Magellan's Cross / Heritage -->
+        <div class="relative w-full h-full border-r border-t border-white/20">
+            <img src="images/o3.png"
+                alt="Historical Church Cebu"
+                class="w-full h-full object-cover">
+        </div>
+
+        <!-- Image 4: Coding / IT Work -->
+        <div class="relative w-full h-full border-l border-t border-white/20">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop"
+                alt="Technology and Code"
+                class="w-full h-full object-cover">
+        </div>
+
+    </div>
+
+    <!-- White Overlay (Scrim) -->
+    <!-- bg-white/70 means 70% opacity white. Adjust to 60 for more visibility or 80 for less. -->
+    <div class="fixed inset-0 -z-10 bg-white/70 backdrop-blur-[3px] pointer-events-none"></div>
+    <!-- BACKGROUND LAYER END -->
+
+
+    <nav class="fixed top-6 left-0 right-0 z-50 flex flex-col items-center px-4">
+        <div class="relative bg-white/90 backdrop-blur-md shadow-lg border border-slate-100 rounded-full px-4 py-2 flex items-center justify-between gap-4 transition-all w-full max-w-[95%] md:w-auto md:max-w-none">
+            <div class="flex items-center gap-2 pl-1 md:pl-3 pr-2 shrink-0">
+                <div class="w-8 h-8 md:w-6 md:h-6 bg-slate-900 rounded-full flex items-center justify-center text-white font-serif font-bold italic text-sm">ITE</div>
+                <span class="font-serif font-bold text-slate-900 text-lg tracking-tight">Portfolio.</span>
+            </div>
+            <div class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="bg-slate-900 text-white text-sm font-medium px-5 py-2 rounded-full transition-colors hover:bg-slate-800 shadow-md">Home</a>
+                <a href="narrative.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Narrative</a>
+                <a href="gallery.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Gallery</a>
+                <a href="reflection.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Reflections</a>
+                <a href="closing.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Closing</a>
+            </div>
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-900 focus:outline-none">
+                <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="hidden w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden absolute top-full mt-3 flex-col bg-white/95 backdrop-blur-md border border-slate-100 shadow-xl rounded-2xl w-[95%] overflow-hidden">
+            <a href="index.html" class="block px-6 py-4 text-slate-900 font-bold bg-slate-50/50 border-b border-slate-100">Home</a>
+            <a href="narrative.html" class="block px-6 py-4 text-slate-600 font-medium border-b border-slate-100 hover:bg-slate-50">Narrative</a>
+            <a href="gallery.html" class="block px-6 py-4 text-slate-600 font-medium border-b border-slate-100 hover:bg-slate-50">Gallery</a>
+            <a href="reflection.html" class="block px-6 py-4 text-slate-600 font-medium border-b border-slate-100 hover:bg-slate-50">Reflections</a>
+            <a href="closing.html" class="block px-6 py-4 text-slate-600 font-medium hover:bg-slate-50">Closing</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="relative pt-32 pb-20 px-4 overflow-hidden z-10">
+
+        <!-- Section 1: Hero -->
+        <section class="flex flex-col items-center justify-center mb-24 md:mb-32">
+
+            <!-- LOGOS SECTION START -->
+            <div class="flex items-center justify-center gap-6 mb-10">
+
+                <!-- SAC Logo Container -->
+                <div class="w-20 h-20 md:w-24 md:h-24 bg-white rounded-full p-2 shadow-lg border border-slate-100 flex items-center justify-center hover:scale-105 transition-transform duration-300">
+                    <img src="SAC.png"
+                        alt="St. Anthony's College Logo"
+                        class="w-full h-full object-contain">
+                </div>
+
+                <!-- Vertical Divider -->
+                <div class="h-12 w-px bg-slate-400/50"></div>
+
+                <!-- IT Logo Container -->
+                <div class="w-20 h-20 md:w-24 md:h-24 bg-white rounded-full p-2 shadow-lg border border-slate-100 flex items-center justify-center hover:scale-105 transition-transform duration-300">
+                    <img src="IT.png"
+                        alt="IT Department Logo"
+                        class="w-full h-full object-contain">
+                </div>
+
+            </div>
+            <!-- LOGOS SECTION END -->
+
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 bg-white/90 border border-slate-200 rounded-full px-4 py-1.5 mb-10 shadow-sm backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+                <span class="text-[10px] md:text-xs font-bold tracking-widest text-slate-600 uppercase">ITE 101 • Educational Tour</span>
+            </div>
+
+            <!-- Main Heading -->
+            <div class="text-center mb-8 relative z-10">
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-slate-900 mb-2 drop-shadow-sm">
+                    Educational Tour
+                </h1>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-slate-500 italic">
+                    Digital Portfolio.
+                </h1>
+            </div>
+
+            <!-- Subtext -->
+            <div class="max-w-lg mx-auto bg-white/40 backdrop-blur-sm rounded-xl p-4 mb-16 shadow-sm border border-white/50">
+                <p class="text-center text-slate-700 leading-relaxed text-sm md:text-base font-medium">
+                    An immersive journey through the technological landscapes of Cebu City. Documenting the bridge between academia and industry.
+                </p>
+            </div>
+
+            <!-- Student Info -->
+            <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12 bg-white/80 backdrop-blur-md px-8 py-6 rounded-2xl shadow-sm border border-white">
+                <div class="flex flex-col md:border-l-2 border-slate-300 pl-0 md:pl-4 text-center md:text-left">
+                    <span class="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-1">Student</span>
+                    <span class="font-serif italic text-lg text-slate-900">Mary Ann P. Dulalia</span>
+                </div>
+                <div class="flex flex-col md:border-l-2 border-slate-300 pl-0 md:pl-4 text-center md:text-left">
+                    <span class="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-1">Course</span>
+                    <span class="font-serif italic text-lg text-slate-900">BS Information Technology 4-B</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Cards -->
+        <section class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 md:gap-8 mb-20 relative z-10">
+
+            <!-- Card 01: Introduction -->
+            <div class="bg-white/95 backdrop-blur-md p-8 md:p-12 rounded-[2.5rem] shadow-lg hover:shadow-xl transition-all relative overflow-hidden group border border-slate-50">
+                <!-- Watermark Number -->
+                <span class="watermark-number absolute top-4 left-6 text-9xl text-slate-200 select-none pointer-events-none group-hover:scale-105 transition-transform duration-700">01</span>
+
+                <div class="relative z-10 mt-12 md:mt-8">
+                    <h2 class="font-serif text-3xl md:text-4xl text-slate-900 mb-6">Introduction</h2>
+                    <div class="space-y-4 text-slate-600 text-sm md:text-[15px] leading-relaxed">
+                        <p>
+                            From <strong class="text-slate-900 font-semibold">December 8 to December 13, 2025</strong>, the BSIT cohort embarked on a transformative educational tour. This portfolio serves as a curated digital archive of our experiences visiting premier IT hubs and institutions.
+                        </p>
+                        <p>
+                            The initiative was designed to deconstruct the walls of the classroom, allowing us to step into the dynamic reality of the Information Technology sector and witness the industry in motion.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 02: Objectives -->
+            <div class="bg-white/95 backdrop-blur-md p-8 md:p-12 rounded-[2.5rem] shadow-lg hover:shadow-xl transition-all relative overflow-hidden group border border-slate-50">
+                <!-- Watermark Number -->
+                <span class="watermark-number absolute top-4 right-6 text-9xl text-slate-200 select-none pointer-events-none group-hover:scale-105 transition-transform duration-700">02</span>
+
+                <div class="relative z-10 mt-12 md:mt-8">
+                    <h2 class="font-serif text-3xl md:text-4xl text-slate-900 mb-6">Objectives</h2>
+                    <ul class="space-y-5 text-slate-600 text-sm md:text-[15px] leading-relaxed">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1.5 w-1.5 h-1.5 bg-slate-400 rounded-full shrink-0"></span>
+                            <span>To bridge the gap between theoretical classroom knowledge and practical, real-world IT applications.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1.5 w-1.5 h-1.5 bg-slate-400 rounded-full shrink-0"></span>
+                            <span>To observe enterprise-level IT infrastructure, server management, and operational workflows.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1.5 w-1.5 h-1.5 bg-slate-400 rounded-full shrink-0"></span>
+                            <span>To identify emerging trends and technological advancements currently shaping the industry.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1.5 w-1.5 h-1.5 bg-slate-400 rounded-full shrink-0"></span>
+                            <span>To foster professional networks and gain career insights through interaction with industry experts.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Call to Action -->
+        <div class="flex justify-center mb-24 relative z-10">
+            <a href="narrative.html" class="group bg-slate-900 text-white pl-8 pr-6 py-3.5 rounded-full flex items-center gap-3 hover:bg-slate-800 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1">
+                <span class="font-medium text-sm tracking-wide">Begin the Journey</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 group-hover:translate-x-1 transition-transform">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center pb-8 relative z-10">
+            <div class="inline-block bg-white/50 backdrop-blur-sm rounded-full px-4 py-1">
+                <p class="text-[10px] font-bold tracking-[0.2em] text-slate-600 uppercase">
+                    St. Anthony's College • ITE 101 Portfolio • 2025
+                </p>
+            </div>
+        </footer>
+
+    </main>
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+
+            if (menu.classList.contains('hidden')) {
+                // Open Menu
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                // Close Menu
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+
+</html>

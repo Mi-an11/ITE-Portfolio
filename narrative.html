@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Narrative - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        slate: {
+                            50: '#f8fafc',
+                            850: '#1e293b', 
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fcfdff;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* Drop Cap Style */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem; 
+            line-height: 0.8;
+            font-weight: 700;
+            margin-right: 0.5rem;
+            margin-top: 0.25rem;
+            color: #1e293b; 
+        }
+
+        /* Animation classes */
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        .hidden-section { display: none; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-600 antialiased selection:bg-slate-200">
+
+    <nav class="fixed top-6 left-0 right-0 z-50 flex flex-col items-center px-4">
+        <div class="relative bg-white/90 backdrop-blur-md shadow-lg border border-slate-100 rounded-full px-4 py-2 flex items-center justify-between gap-4 transition-all w-full max-w-[95%] md:w-auto md:max-w-none">
+            <div class="flex items-center gap-2 pl-1 md:pl-3 pr-2 shrink-0">
+                <div class="w-8 h-8 md:w-6 md:h-6 bg-slate-900 rounded-full flex items-center justify-center text-white font-serif font-bold italic text-sm">ITE</div>
+                <span class="font-serif font-bold text-slate-900 text-lg tracking-tight">Portfolio.</span>
+            </div>
+            <div class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Home</a>
+                <a href="narrative.html" class="bg-slate-900 text-white text-sm font-medium px-5 py-2 rounded-full transition-colors hover:bg-slate-800 shadow-md">Narrative</a>
+                <a href="gallery.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Gallery</a>
+                <a href="reflection.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Reflections</a>
+                <a href="closing.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Closing</a>
+            </div>
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-900 focus:outline-none">
+                <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="hidden w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden absolute top-full mt-3 flex-col bg-white/95 backdrop-blur-md border border-slate-100 shadow-xl rounded-2xl w-[95%] overflow-hidden">
+            <a href="index.html" class="block px-6 py-4 text-slate-600 font-medium border-b border-slate-100 hover:bg-slate-50">Home</a>
+            <a href="narrative.html" class="block px-6 py-4 text-slate-900 font-bold bg-slate-50/50 border-b border-slate-100">Narrative</a>
+            <a href="gallery.html" class="block px-6 py-4 text-slate-600 font-medium border-b border-slate-100 hover:bg-slate-50">Gallery</a>
+            <a href="reflection.html" class="block px-6 py-4 text-slate-600 font-medium border-b border-slate-100 hover:bg-slate-50">Reflections</a>
+            <a href="closing.html" class="block px-6 py-4 text-slate-600 font-medium hover:bg-slate-50">Closing</a>
+        </div>
+    </nav>
+<!-- Back to Top Button -->
+<button id="back-to-top" onclick="scrollToTop()" class="fixed bottom-8 right-6 z-40 bg-slate-900 text-white p-3 rounded-full shadow-xl hover:bg-slate-800 transition-all duration-500 opacity-0 invisible translate-y-10 hover:-translate-y-1 hover:shadow-2xl">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18" />
+    </svg>
+</button>
+
+    <!-- Main Container -->
+    <main class="pt-28 pb-12 px-4 md:px-8 min-h-screen">
+        
+        <!-- =========================== -->
+        <!-- VIEW 1: TIMELINE LIST       -->
+        <!-- =========================== -->
+        <div id="timeline-view" class="fade-in">
+            <header class="text-center mb-16 md:mb-24">
+                <h1 class="font-serif text-5xl md:text-7xl text-slate-900 mb-2">The Narrative</h1>
+                <p class="text-[10px] md:text-xs font-bold tracking-[0.2em] text-slate-400 uppercase">
+                    Chronological Events • December 9 - 13, 2025
+                </p>
+            </header>
+
+            <div class="max-w-5xl mx-auto space-y-16"> 
+
+                <!-- Item 01 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">01</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 9 - 12:40 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">SAC Grounds</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">The Departure</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    We left the SAC grounds at noon. The ride was defined by laughter, singing along to music, and enjoying the coastal scenery on the way to Iloilo.
+                                </p>
+                                <button onclick="openDetail('departure')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/a1.jpg" alt="Bus Ride Group" class="w-full h-full object-cover rounded-lg shadow-inner">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 02 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">02</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 9 - 6:00 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Iloilo Port</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">The Night Voyage</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    We boarded the ship at 6 PM for a 14-hour journey. It was my first time traveling to another island—a cold, calming, and sleepless night.
+                                </p>
+                                <button onclick="openDetail('voyage')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/b1.jpg" alt="Night Ferry" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[30%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 03 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">03</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 10 - 9:30 AM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Cebu Pier 5</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">Arrival & Welcome</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    We touched down at Cebu Pier 5 and were warmly greeted by Sir Koi. After the long voyage, a hearty Jollibee breakfast was the perfect start.
+                                </p>
+                                <button onclick="openDetail('arrival')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/c1.jpg" alt="Cebu Port / Breakfast" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 04 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">04</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 10 - 10:00 AM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Creative Studio</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">White Brick Creative</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    Our first company visit at Mango Square. A deep dive into visual communication and digital branding, led by a speaker who redefined confidence.
+                                </p>
+                                <button onclick="openDetail('whitebrick')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/d4.jpg" alt="Creative Studio Office" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 05 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">05</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 10 - 1:30 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Vailoces Bldg.</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">World Tech Solutions</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    Our second visit focused on enterprise solutions and cybersecurity. We learned how to check for data breaches and discussed why hackers hack.
+                                </p>
+                                <button onclick="openDetail('worldtech')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/e4.jpg" alt="Cybersecurity" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[20%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 06 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">06</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 10 - 4:00 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Meridian Bldg.</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">Fizzbuzz, Inc.</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    The final stop of the day was an immersion into stop-motion animation. We saw the birthplace of "Stikbot," played games, and toured their creative studio.
+                                </p>
+                                <button onclick="openDetail('fizzbuzz')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/f1.png" alt="Animation Studio" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[20%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 07 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">07</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 10 - 5:00 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Eon Centennial Hotel</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">Rest & City Views</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    We checked into the Eon Centennial Soho Hotel. Our room on the 27th floor offered a breathtaking sunset view of the city and the festive plaza below.
+                                </p>
+                                <button onclick="openDetail('hotel')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/g1.jpg" alt="City View Hotel" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[20%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================== -->
+                <!-- DAY 2 SEPARATOR             -->
+                <!-- =========================== -->
+                <div class="relative py-8 text-center">
+                    <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                        <div class="w-full border-t border-slate-200"></div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <span class="bg-[#fcfdff] px-6 text-2xl font-serif italic font-bold text-slate-300 tracking-wider">
+                            Day 2 &mdash; December 11
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Item 08 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">08</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 11 - 8:00 AM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Bayanihan Cuisine</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">Breakfast at Bayanihan</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    We started Day 2 with a hearty meal at Bayanihan Native Cuisine. The food was exceptional, offering the best taste of local cuisine in a pleasing atmosphere.
+                                </p>
+                                <button onclick="openDetail('bayanihan')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/h2.jpg" alt="Filipino Breakfast" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[20%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 09 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">09</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 11 - 9:30 AM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Mandaue Command</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">Disaster Response & Mall Maze</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    We visited the Mandaue Command Center to learn about disaster response systems. Afterwards, we got lost in the massive SM Mall before treating our sore feet to a seafood lunch.
+                                </p>
+                                <button onclick="openDetail('commandcenter')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/i1.jpeg" alt="Command Center Screens" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[20%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 10 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">10</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 11 - 1:00 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">My TV Cebu</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">Live at My TV Cebu</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    At My TV Cebu, we explored digital broadcasting and video streaming. The highlight was a wholesome workshop where we practiced delivering live news with professionalism.
+                                </p>
+                                <button onclick="openDetail('mytv')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/j1.jpg" alt="TV Studio" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 11 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">11</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 11 - 3:00 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Lapu-Lapu City</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">Historic Lapu-Lapu</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    We crossed the iconic Marcelo Fernan Bridge into Lapu-Lapu City. Our guide brought history to life as we toured the Lapu-Lapu Shrine and took photos at the historic site.
+                                </p>
+                                <button onclick="openDetail('lapulapu')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/k6.png" alt="Lapu Lapu Shrine" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 12 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">12</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 11 - 4:00 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">PAGASA Station</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">ICT in Weather Forecasting</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    Our visit to PAGASA on Airport Road was a technical deep dive. We learned about weather parameters, saw the instruments used for monitoring, and discussed the Himawari Satellite.
+                                </p>
+                                <button onclick="openDetail('pagasa')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/l5.png" alt="Weather Radar" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 13 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">13</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 11 - 6:00 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Bus / Puso Village</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">Traffic Jam Fun</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    Rush hour hit us hard, but Sir Koi turned it into a party with a "Dugtong" song game. We won prizes, shared laughs, and capped off the night with dinner at Puso Village.
+                                </p>
+                                <button onclick="openDetail('pusovillage')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/m4.png" alt="Night Market Food" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================== -->
+                <!-- DAY 3 SEPARATOR             -->
+                <!-- =========================== -->
+                <div class="relative py-8 text-center">
+                    <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                        <div class="w-full border-t border-slate-200"></div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <span class="bg-[#fcfdff] px-6 text-2xl font-serif italic font-bold text-slate-300 tracking-wider">
+                            Day 3 &mdash; December 12
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Item 14 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">14</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 12 - 7:00 AM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Cebu IT Park</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">IT Park & A Lesson</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    We checked out and toured the aesthetically pleasing high-rises of IT Park. But the real story? Ms. Emjay confiscated our phones for leaving them unattended—a lesson learned the hard way.
+                                </p>
+                                <button onclick="openDetail('itpark')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/t1.jpeg" alt="IT Park Buildings" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[20%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 15 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">15</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 12 - 9:00 AM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Parian District</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">Heritage of Cebu</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    We visited the Heritage of Cebu Monument, a massive sculptural tableau summarizing the city's history. The statues, as high as houses, brought the past to life.
+                                </p>
+                                <button onclick="openDetail('heritage')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/n2.jpg" alt="Heritage Monument" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 16 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">16</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 12 - 10:30 AM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Basilica & Cross</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">Faith & Tradition</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    Our journey ended at the Basilica and Magellan's Cross. We witnessed the unique dancing prayer tradition and learned how candles—and worries—are cast into the sea.
+                                </p>
+                                <button onclick="openDetail('basilica')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/o1.png" alt="Magellans Cross" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 17 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">17</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 12 - 11:30 AM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">SM Seaside</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">SM Seaside & Cabalen</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    Delayed by traffic, we enjoyed a buffet lunch at Cabalen—where the veggies stole the show—followed by a quick shopping trip.
+                                </p>
+                                <button onclick="openDetail('smseaside')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/p1.jpg" alt="SM Seaside" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 18 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">18</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 12 - 1:30 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">CCLEX Bridge</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">CCLEX & The Long Nap</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    We toured the magnificent CCLEX bridge and underground road. However, exhaustion and heavy traffic got the best of us, and we fell asleep for the return trip.
+                                </p>
+                                <button onclick="openDetail('cclex')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/q1.jpg" alt="CCLEX Bridge" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 19 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">19</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 12 - 4:00 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Ayala / Pasalubong</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">The Detour</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    Traffic forced a change of plans. We skipped the museum, grabbed dinner at Ayala, and bought pasalubong for our families instead.
+                                </p>
+                                <button onclick="openDetail('detour')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/r1.webp" alt="Pasalubong" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 20 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">20</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 12 - 5:30 PM</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Cebu Pier</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">The Great Pier Sprint</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    After an emotional farewell with Sir Koi, disaster struck—we were at the wrong pier! A mad dash ensued to catch the 6 PM ship.
+                                </p>
+                                <button onclick="openDetail('piersprint')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/u1.png" alt="Pier Rush" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 4 SEPARATOR -->
+                <div class="relative py-8 text-center">
+                    <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                        <div class="w-full border-t border-slate-200"></div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <span class="bg-[#fcfdff] px-6 text-2xl font-serif italic font-bold text-slate-300 tracking-wider">
+                            Day 4 &mdash; December 13
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Item 21 -->
+                <div class="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 relative">
+                    <div class="flex flex-col md:items-end text-left md:text-right md:pt-6 relative z-0">
+                        <span class="font-serif text-6xl md:text-7xl text-slate-200/60 leading-none mb-2 select-none">21</span>
+                        <div class="font-bold text-[10px] tracking-widest text-slate-400 uppercase mb-1">Dec 13 - Saturday</div>
+                        <div class="font-serif italic text-slate-500 text-lg">Antique</div>
+                    </div>
+                    <div class="bg-white rounded-[1.5rem] p-6 md:p-8 shadow-sm border border-slate-50/50 hover:shadow-md transition-shadow">
+                        <div class="flex flex-col-reverse md:flex-row gap-6">
+                            <div class="flex-1 flex flex-col">
+                                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-3">Home Sweet Home</h2>
+                                <p class="text-slate-500 font-light text-sm leading-relaxed mb-4">
+                                    We arrived home safely, bringing back memories, lessons, and stories from Cebu. Till next time!
+                                </p>
+                                <button onclick="openDetail('home')" class="inline-flex items-center text-[10px] font-bold tracking-widest text-slate-800 uppercase hover:text-blue-600 transition-colors mt-auto group">
+                                    Read More <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                                </button>
+                            </div>
+                            <div class="w-full md:w-56 h-40 md:h-auto shrink-0">
+                                <img src="images/s1.jpg" alt="Homecoming" class="w-full h-full object-cover rounded-lg shadow-inner grayscale-[10%]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Spacer for demo purposes -->
+                <div class="text-center text-xs text-slate-300 italic">End of Journey</div>
+
+            </div>
+        </div>
+
+        <!-- =========================== -->
+        <!-- VIEW 2: DETAIL VIEW         -->
+        <!-- =========================== -->
+        <div id="detail-view" class="hidden-section max-w-4xl mx-auto pt-4"> 
+            
+            <!-- Back Button -->
+            <button onclick="closeDetail()" class="inline-flex items-center gap-2 text-slate-400 hover:text-slate-900 transition-colors mb-4 text-xs font-medium group">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 group-hover:-translate-x-1 transition-transform">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                </svg>
+                Back to Timeline
+            </button>
+
+            <!-- Dynamic Content Container -->
+            <div id="detail-content">
+                <!-- Content injected via JS -->
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 pb-6 border-t border-slate-100 pt-6">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-slate-300 uppercase">
+                St. Anthony's College • ITE 101 Portfolio • 2025
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        const narrativeData = {
+            departure: {
+                title: "The Departure",
+                date: "Dec 9, 2025 - 12:40 PM",
+                location: "SAC Grounds to San Pedro Port",
+                mainImage: "images/a1.jpg",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        We departed the SAC grounds around 12:40 PM on December 9, 2025. The atmosphere was light and electric. The ride was defined by fun and joy as we cruised along the ocean coast road, the scenic views accompanied by our collective voices singing along to music and sharing laughter.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        When we arrived in Iloilo City, we hit a snag—heavy traffic that delayed us by about 30 minutes before we could reach the San Pedro Port. But instead of getting pissed or annoyed by the delay, we flipped the script. We enjoyed the trip with laughter and turned the bus into a karaoke zone. We broke into "deadly laughter," proving that the journey is just as important as the destination.
+                    </p>
+                `,
+                insight: "Attitude determines experience; we chose joy over traffic.",
+                gallery: [
+                    "images/a2.jpg",
+                    "images/a1.jpg"
+                ]
+            },
+            voyage: {
+                title: "The Night Voyage",
+                date: "Dec 9, 2025 - 6:00 PM",
+                location: "Iloilo to Cebu (Ferry)",
+                mainImage: "images/b1.jpg",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        We boarded the ship by 6:00 PM as the sun began to dip. Once settled, we gathered inside the cabin for dinner, sharing meals and excitement before the ship set sail. The journey to Cebu City would take 14 hours across the dark open water.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        The night voyage was cold yet strangely calming. For me, this moment held a special weight—it was my first travel, my first ever trip to another island. The novelty of the experience kept my mind racing. While the gentle rocking of the ship lulled some to sleep, I remained wide awake until morning. I wasn't used to sleeping while traveling to new places; the anticipation of what awaited us in Cebu was enough to keep my eyes open through the night.
+                    </p>
+                `,
+                insight: "First experiences are rare; savoring them is worth the lost sleep.",
+                gallery: [
+                    "images/b2.png",
+                    "images/b3.jpg"
+                ]
+            },
+            arrival: {
+                title: "Arrival & Welcome",
+                date: "Dec 10, 2025 - 9:30 AM",
+                location: "Cebu Pier 5",
+                mainImage: "images/c3.jpg",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        After a long night at sea, we finally docked at Cebu Pier 5 around 9:30 AM. Stepping off the ship felt like a victory. We were immediately met by our tour guide for Bus 1, a man named Sir Koi—"as in the fish Koi," he joked. He was a fantastic entertainer, friendly and instantly likable. I really loved his energy; he made us feel at home instantly.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        Hungry from the journey, we headed straight to Jollibee for breakfast. There’s nothing quite like the comfort of chicken, burger steak, and a cold glass of Coke after a sleepless night. As we ate, I couldn't help but feel thankful for our travel agency. They did an amazing job accommodating us BSIT 4 students, keeping us safe, well-grounded, and ready for the days ahead.
+                    </p>
+                `,
+                insight: "A warm welcome and good food set the tone for the entire trip.",
+                gallery: [
+                    "images/c2.jpg",
+                    "images/c3.jpg"
+                ]
+            },
+            whitebrick: {
+                title: "White Brick Creative Studio",
+                date: "Dec 10, 2025 - 10:00 AM",
+                location: "310 Mango Square, Gen. Maxilom Av.",
+                mainImage: "images/d3.png",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        Following breakfast, we headed to our first company visit: White Brick Creative Studio. This company is a powerhouse of visual communication, handling everything from publication and printing to social media creation and video production.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        The session on digital brand promotion was led by a speaker who can only be described as a "badass." She carried an aura of absolute confidence and capability. What struck me most was her honesty; she shared that she had previously left the country because she was burnt out from everything. It humanized her success. She left us with a powerful mantra: <strong>"To be 1% better everyday is better."</strong>
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        The company culture is built on 5 pillars, most notably prioritizing the worker's emotional state, along with creating, collaborating, and educating. Their philosophy is that "as creatives, we sell growth and evolution." They have even expanded their work to create "Making Space," an initiative that supports the maker community in Cebu.
+                    </p>
+                `,
+                insight: "As creatives, we sell growth and evolution.",
+                gallery: [
+                    "images/d2.png",
+                    "images/d1.jpg"
+                ]
+            },
+            worldtech: {
+                title: "World Tech: Information Solutions",
+                date: "Dec 10, 2025 - 1:30 PM",
+                location: "Vailoces Bldg. Rahmann St.",
+                mainImage: "images/e2.png",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        By 1:30 PM, we arrived at the Vailoces Building on Rahmann Street for our second company visit: World Tech Information Solutions Inc. The session focused on enterprise solutions, networking, and the ever-critical field of cybersecurity.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        The speaker provided a deep dive into the practical side of security. He taught us how to verify if our Google accounts had been breached by introducing us to websites like <strong>pwned</strong> and <strong>softradar</strong>. It was an eye-opening practical demonstration that made the concept of data privacy very real for all of us.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        We also discussed the psychology behind hacking—why hackers do what they do—and the certifications required if we wanted to pursue a career as a top-tier cybersecurity professional. The core message of the seminar stuck with me: <strong>"Cybersecurity is a shared responsibility."</strong> It is not just the job of the IT department, but a duty that falls on every user.
+                    </p>
+                `,
+                insight: "Cybersecurity is a shared responsibility.",
+                gallery: [
+                    "images/e3.png",
+                    "images/e1.png"
+                ]
+            },
+            fizzbuzz: {
+                title: "Fizzbuzz, Inc.",
+                date: "Dec 10, 2025 - 4:00 PM",
+                location: "Meridian Bldg., Golam Drive",
+                mainImage: "images/f2.png",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        Around 4:00 PM, we arrived at the Meridian Building on Golam Drive for our final stop: Fizzbuzz, Inc. Established in 2017, this studio is a hub for stop-motion animation, 2D art, and graphic design, with their main forte being the popular <strong>"Stikbot"</strong> animation.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        The orientation was interactive and fun. After presenting their portfolio, the speaker hosted a brain game where we had to guess the titles of animated movies. Winners received Stikbot toys as tokens! It was a great way to break the ice and get us engaged with their product.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        The highlight was the tour of the 20th floor. We saw the entire creative process in action: the room filled with toys, the designers prototyping new Stikbots, and the filming rooms where stop-motion magic happens. But the funniest and most memorable moment? Looking down from the 20th floor to see a construction worker—"Manong"—waving at us from a nearby site. We all waved back, erupting in laughter. It was a perfect, lighthearted end to a busy day.
+                    </p>
+                `,
+                insight: "Creativity thrives in a playful environment.",
+                gallery: [
+                    "images/f3.jpg",
+                    "images/f4.jpg"
+                ]
+            },
+            hotel: {
+                title: "Eon Centennial Soho Hotel",
+                date: "Dec 10, 2025 - 5:00 PM",
+                location: "27th Floor, Eon Centennial Soho",
+                mainImage: "images/g4.jpg",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        After a long and tiring day of travel and company visits, we finally headed straight to our accommodation: the Eon Centennial Soho Hotel. We were lucky enough to be assigned a room on the 27th floor—literally living the high life!
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        The view from up there was extremely fantastic. We had a clear vantage point of the central part of the city, where a giant Christmas tree stood tall amidst the bustling food fest at the central plaza. Watching the sunset over the busy streets from such a height was magical.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        The room itself was very nice and comfortable. After a warm bath and a hearty dinner, the exhaustion finally caught up with me. I fell asleep almost instantly, recharging for the next day's adventures.
+                    </p>
+                `,
+                insight: "A high vantage point changes your perspective on the chaos below.",
+                gallery: [
+                    "images/g3.jpg",
+                    "images/g2.jpg"
+                ]
+            },
+            bayanihan: {
+                title: "Breakfast at Bayanihan",
+                date: "Dec 11, 2025 - 8:00 AM",
+                location: "Bayanihan Native Cuisine",
+                mainImage: "images/h1.png",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        We kicked off Day 2 with breakfast at Bayanihan Native Cuisine. It was a light yet fulfilling meal featuring corned beef, rice, noodles/pancit, egg, and a warm soup, perfectly paired with tea. 
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        I can confidently say they have the best cuisine taste; the food was incredibly flavorful and satisfying. Beyond the food, the place itself was pleasing to the eye—spacious and inviting, making it an ideal spot for large gatherings or big parties. It was the perfect way to energize ourselves for the day ahead.
+                    </p>
+                `,
+                insight: "Good food fuels good conversation and the day ahead.",
+                gallery: [
+                    "images/h3.jpg",
+                    "images/h4.jpg"
+                ]
+            },
+            commandcenter: {
+                title: "Mandaue Command Center",
+                date: "Dec 11, 2025 - 9:30 AM",
+                location: "Mandaue City, Cebu",
+                mainImage: "images/i5.jpg",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        Our first company visit of the day was the Mandaue Command Center in Mandaue City. Constructed in 2012 and fully operational by 2013, this facility is the nerve center for the city's disaster and accident response.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        The orientation covered their sophisticated monitoring systems, including Pan-Tilt-Zoom (PTZ) cameras, Early Warning System (EWS) evacuation panels, and real-time earthquake monitoring servers. They shared critical insights about a flooding incident last November caused by Typhoon Tino, highlighting which areas are most vulnerable.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        <span class="font-bold text-slate-800">The Mall Adventure:</span> After the heavy topic of disaster response, we headed to SM Mall. It was so massive that we almost got lost! My feet were hurting from all the walking, but we eventually found our way to Tongs Seafood for a well-deserved lunch.
+                    </p>
+                `,
+                insight: "Technology saves lives, but maps save tired feet.",
+                gallery: [
+        
+                    "images/i3.jpg",
+                    "images/i4.jpg",
+                    "images/i2.jpg",
+                    "images/i1.png"
+                ]
+            },
+            mytv: {
+                title: "My TV Cebu",
+                date: "Dec 11, 2025 - 1:00 PM",
+                location: "1 Salinas Dr., Lahug, Cebu City",
+                mainImage: "images/j3.png",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        By 1:00 PM, we arrived at My TV Cebu in Lahug for an orientation on video streaming and digital broadcasting. Running for over 16 years, the company has evolved from a focus on financial literacy to covering tourism, business, and lifestyle.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        We were introduced to their diverse structure, which includes social media, news, IT, and production teams. The session was incredibly interactive—they taught us how to deliver live news with confidence and professionalism. One of my classmates even stepped up to demonstrate, acting like a real field reporter!
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        It was a truly wholesome experience that demystified what goes on behind the camera and showed us the human side of broadcasting.
+                    </p>
+                `,
+                insight: "Confidence is the key to delivering any message.",
+                gallery: [
+                    "images/j2.png",
+                    "images/j4.png"
+                ]
+            },
+            lapulapu: {
+                title: "Historic Lapu-Lapu",
+                date: "Dec 11, 2025 - 3:00 PM",
+                location: "Lapu-Lapu Shrine",
+                mainImage: "images/k2.jpg",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        Following our TV station visit, we crossed the iconic Marcelo Fernan Bridge, heading into Lapu-Lapu City. The bridge itself offered a stunning view of the channel, marking our transition from the bustling city to a place of deep historical significance.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        Sir Koi guided us to the Lapu-Lapu Shrine, a site dedicated to the first Filipino hero. Standing before the statue was a reminder of our rich history and resilience. We spent some time taking photos, soaking in the atmosphere, and appreciating the legacy of the chieftain who defended these shores centuries ago.
+                    </p>
+                `,
+                insight: "To understand the future, we must honor the past.",
+                gallery: [
+                    "images/k1.jpg",
+                    "images/k3.jpg",
+                    "images/k4.jpg",
+                    "images/k5.jpg"
+                ]
+            },
+            pagasa: {
+                title: "ICT in Weather Forecasting",
+                date: "Dec 11, 2025 - 4:00 PM",
+                location: "PAGASA Cebu, Airport Rd.",
+                mainImage: "images/l3.jpg",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        Our next stop was the PAGASA station on Airport Road for a seminar on "ICT in Weather Forecasting." The session was incredibly informative, breaking down the difference between weather and climate and explaining key parameters like clouds, rain, wind, temperature, atmospheric pressure, and humidity.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        We were introduced to an array of instruments: pressure sensors, rain gauges, wind monitors, solar radiation instruments, and Automatic Weather Stations (AWS). They also highlighted the flood early warning systems used in the Philippines.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        A key takeaway was learning that PAGASA utilizes the <strong>Himawari Satellite</strong> from Japan for forecasting. The speaker also covered vital safety topics like lightning precautions, the Intertropical Convergence Zone (ITCZ), types of tropical cyclones, and storm signal intensities.
+                    </p>
+                `,
+                insight: "Accurate data is the first line of defense against disaster.",
+                gallery: [
+                   "images/l1.png",
+                    "images/l2.png",
+                    "images/l4.jpg",
+                    "images/l5.png",
+                    
+               
+                ]
+            },
+            pusovillage: {
+                title: "Traffic Games & Dinner",
+                date: "Dec 11, 2025 - 6:00 PM",
+                location: "Traffic Jam / Puso Village",
+                mainImage: "images/m4.png",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        Heading back to the main city of Cebu for dinner, we ran straight into the 5:00 PM rush hour. The traffic was intense, and we were stuck for quite a while. But instead of letting frustration take over, Sir Koi turned the bus into a game show!
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        He organized a "Dugtong" game—one person would sing a line of a song, and the next person had to continue using the last word of that line. It was chaotic and hilarious. We never got bored, and the winners even received souvenirs like bracelets and necklaces. It was really fun and showed how a good attitude can save any situation.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        We finally arrived at Puso Village for dinner, exhausted but in high spirits, before heading back to the hotel to rest for the next day.
+                    </p>
+                `,
+                insight: "Fun can be found anywhere, even in a traffic jam.",
+                gallery: [
+                    "images/m1.jpg",
+                    "images/m2.jpg",
+                    "images/m3.jpg",
+               
+                ]
+            },
+            itpark: {
+                title: "IT Park & A Lesson",
+                date: "Dec 12, 2025 - 7:00 AM",
+                location: "Cebu IT Park",
+                mainImage: "images/t2.webp",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        We checked out of our hotel at 7 AM to begin our final day. Our first stop was the famous IT Park, a hub of modern industry in Cebu. The place was impressive, filled with high-rise buildings that were aesthetically pleasing and architecturally well-planned.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        However, the morning came with a lesson. We had breakfast in the same building as My TV Cebu, and in our excitement, we left our phones unattended on the table. Ms. Emjay confiscated them! It was a penalty for being careless with our valuables. We only got them back after touring the park. 
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        While we were just customers there, the lesson stuck: always keep your valuable items safe, no matter where you are.
+                    </p>
+                `,
+                insight: "Security isn't just for data; it's for your personal belongings too.",
+                gallery: [
+                    "images/s3.jpg",
+                    "images/s4.jpg"
+                ]
+            },
+            heritage: {
+                title: "Heritage of Cebu Monument",
+                date: "Dec 12, 2025 - 9:00 AM",
+                location: "Parian District",
+                mainImage: "images/n4.jpg",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        After IT Park, we visited the Heritage of Cebu Monument in the Parian district. This massive sculptural tableau summarizes the entire story of Cebu in stone and metal.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        The scale of it is breathtaking—the statues are as high as second-floor houses! Walking around it, you can clearly see the history unfolding before your eyes, from the pre-colonial era to modern times. It was a visual history lesson that left us in awe of the city's rich past.
+                    </p>
+                `,
+                insight: "History isn't just read; here, it is seen and felt.",
+                gallery: [
+                    "images/n1.jpg",
+                    "images/n2.jpg",
+                    "images/n3.jpg",
+                    "images/n4.jpg",
+                    "images/n5.jpg",
+                    "images/n6.jpg",
+                ]
+            },
+            basilica: {
+                title: "Faith & Tradition",
+                date: "Dec 12, 2025 - 10:30 AM",
+                location: "Basilica del Sto. Niño / Magellan's Cross",
+                mainImage: "images/o2.png",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        Our final cultural stop was the Basilica Minore del Sto. Niño. We took photos and walked inside the cathedral, soaking in the solemn beauty. Just outside, we visited the famous Magellan's Cross.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        Our tour guide arranged for prayers with the women stationed there. It was fascinating to watch—while chanting prayers, the woman would dance! This unique tradition is deeply rooted in Cebuano culture. 
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        We were told that after a day, the candles used in these prayers are thrown into the sea. The belief is that this ritual casts away negativities and helps wishes come true. It was a beautiful, spiritual end to our journey.
+                    </p>
+                `,
+                insight: "Faith often dances, even in the stillness of prayer.",
+                gallery: [
+                    "images/o3.png",
+                    "images/o4.png",
+                    "images/o5.jpg",
+                    "images/o6.jpg"
+                ]
+            },
+            smseaside: {
+                title: "SM Seaside & Cabalen",
+                date: "Dec 12, 2025 - 11:30 AM",
+                location: "SM Seaside City Cebu",
+                mainImage: "images/p2.jpg",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        After our cultural immersion, we headed to SM Seaside for lunch. We were supposed to arrive by 11:30 AM, but heavy traffic pushed our schedule back. When we finally arrived at <strong>Cabalen</strong>, the buffet was waiting.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        There were many cuisines available, but surprisingly, it was the veggie dishes that really caught my attention. After a satisfying meal, we spent a bit of time walking around the massive mall, doing some light shopping before heading back out by 1:30 PM.
+                    </p>
+                `,
+                insight: "Even in a buffet of many cuisines, sometimes simplicity wins.",
+                gallery: [
+                    "images/p3.jpg",
+                    "images/p4.jpg",
+                    "images/p5.jpg",
+                ]
+            },
+            cclex: {
+                title: "CCLEX & The Long Nap",
+                date: "Dec 12, 2025 - 1:30 PM",
+                location: "CCLEX Bridge & Underground Road",
+                mainImage: "images/q2.webp",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        Our tour continued with a drive through the magnificent <strong>CCLEX Bridge</strong> (Cebu-Cordova Link Expressway) and the underground road. The modern engineering and the views were impressive, marking another highlight of our trip.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        However, the combination of exhaustion from three days of travel and the heavy traffic on the way back to the city took its toll. Most of us fell asleep on the bus, taking a much-needed nap as we crawled through the congestion.
+                    </p>
+                `,
+                insight: "Sometimes the journey forces you to rest.",
+                gallery: [
+                    "images/q3.jpg",
+                    "images/q4.jpg",
+                   
+                ]
+            },
+            detour: {
+                title: "The Detour",
+                date: "Dec 12, 2025 - 4:00 PM",
+                location: "Ayala Center & Pasalubong Center",
+                mainImage: "images/r2.webp",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        The heavy traffic was relentless; it took us almost an hour just to get to Ayala Center. Because of the delay, we had to make a tough choice. We skipped the Cebu Museum and focused on essentials.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        We stopped at Ayala just to buy dinner to bring onto the ship. Afterward, we headed straight to a Pasalubong Center. No trip is complete without bringing something back for family, so we stocked up on treats and souvenirs, making the most of our remaining time.
+                    </p>
+                `,
+                insight: "Flexibility is key when the city traffic has other plans.",
+                gallery: [
+                    "images/r3.jpg",
+                    "images/r4.jpg"
+                ]
+            },
+            piersprint: {
+                title: "The Great Pier Sprint",
+                date: "Dec 12, 2025 - 5:30 PM",
+                location: "Cebu Pier 1 to Pier 3",
+                mainImage: "images/u2.jpg",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        Our tour guide, <strong>Sir Koi</strong>, escorted us to the port and gave a touching farewell message. He truly has a special place in my heart for being the best guide ever. We felt like crying knowing our adventure was ending.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        But then, chaos struck! We got off at <strong>Pier 1</strong>, only for the guard to tell us we were at the wrong pier—our ship was at <strong>Pier 3</strong>! We rushed back to the bus (thankfully it was still there) and raced to Pier 3. 
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        The ship was scheduled to leave at 6:00 PM, and we were running 30 minutes late. The check-in process felt like a flash; everything was a blur of rushing and checking stuff. Miraculously, we managed to board the ship just in time. It was a stressful but unforgettable end to the trip!
+                    </p>
+                `,
+                insight: "The best memories often come from the unplanned chaos.",
+                gallery: [
+                    "images/u3.jpg",
+                    "images/u4.jpg"
+                ]
+            },
+            home: {
+                title: "Home Sweet Home",
+                date: "Dec 13, 2025 - Saturday",
+                location: "Antique",
+                mainImage: "https://images.unsplash.com/photo-1473625247510-8ceb1760943f?q=80&w=1000&auto=format&fit=crop",
+                content: `
+                    <p class="drop-cap mb-4 text-base md:text-lg">
+                        By Saturday, December 13, we arrived back in our homeland of Antique safely. The rush, the exhaustion, and the excitement all settled into a feeling of deep contentment.
+                    </p>
+                    <p class="mb-4 text-base md:text-lg">
+                        This trip was truly memorable—from the lessons in IT Park to the prayers at the Basilica, and even the traffic jams turned into games. Cebu, you were amazing. Until next time!
+                    </p>
+                `,
+                insight: "The journey ends, but the stories last forever.",
+                gallery: [
+                    "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=600&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?q=80&w=600&auto=format&fit=crop"
+                ]
+            }
+        };
+
+        function openDetail(id) {
+            const data = narrativeData[id];
+            if (!data) return;
+
+            const container = document.getElementById('detail-content');
+            
+            container.innerHTML = `
+                <header class="mb-6">
+                    <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-3 mb-1">
+                        <h1 class="font-serif text-4xl md:text-5xl text-slate-900 leading-tight">${data.title}</h1>
+                        <span class="text-[10px] md:text-xs font-bold tracking-[0.2em] text-slate-400 uppercase md:ml-2">${data.date}</span>
+                    </div>
+                    <p class="font-serif italic text-lg text-slate-500">${data.location}</p>
+                </header>
+
+                <article class="bg-white rounded-[2rem] shadow-sm border border-slate-100 p-5 md:p-8"> 
+                    
+                    <div class="w-full h-52 md:h-96 rounded-xl overflow-hidden mb-8 relative shadow-inner"> 
+                        <img src="${data.mainImage}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
+                    </div>
+
+                    <div class="max-w-3xl mx-auto">
+                        <div class="prose prose-slate prose-lg text-slate-500 font-light leading-relaxed mb-8"> 
+                            ${data.content}
+                        </div>
+
+                        <div class="bg-slate-50 rounded-lg p-6 mb-8 border border-slate-100"> 
+                            <h3 class="font-serif text-lg text-slate-800 mb-2">Key Insight</h3>
+                            <p class="font-serif italic text-slate-600 text-base md:text-lg">"${data.insight}"</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"> 
+                        ${data.gallery.map(img => `
+                            <div class="aspect-video rounded-xl overflow-hidden bg-slate-100 group">
+                                <img src="${img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                        `).join('')}
+                    </div>
+                </article>
+            `;
+
+            document.getElementById('timeline-view').classList.add('hidden-section');
+            document.getElementById('detail-view').classList.remove('hidden-section');
+            document.getElementById('detail-view').classList.add('fade-in');
+            window.scrollTo(0, 0);
+        }
+
+        function closeDetail() {
+            document.getElementById('detail-view').classList.add('hidden-section');
+            document.getElementById('detail-view').classList.remove('fade-in');
+            
+            const timeline = document.getElementById('timeline-view');
+            timeline.classList.remove('hidden-section');
+            timeline.classList.add('fade-in');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+        
+        if (menu.classList.contains('hidden')) {
+            menu.classList.remove('hidden');
+            menu.classList.add('flex');
+            iconOpen.classList.add('hidden');
+            iconClose.classList.remove('hidden');
+        } else {
+            menu.classList.add('hidden');
+            menu.classList.remove('flex');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+        }
+    }
+
+    // --- Back to Top Logic ---
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            // Show button
+            backToTopBtn.classList.remove('opacity-0', 'invisible', 'translate-y-10');
+        } else {
+            // Hide button
+            backToTopBtn.classList.add('opacity-0', 'invisible', 'translate-y-10');
+        }
+    });
+
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+    </script>
+</body>
+</html>     

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        slate: {
+                            50: '#f8fafc',
+                            850: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fcfdff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="text-slate-600 antialiased selection:bg-slate-200">
+
+    <nav class="fixed top-6 left-0 right-0 z-50 flex flex-col items-center px-4">
+        <div class="relative bg-white/90 backdrop-blur-md shadow-lg border border-slate-100 rounded-full px-4 py-2 flex items-center justify-between gap-4 transition-all w-full max-w-[95%] md:w-auto md:max-w-none">
+            <div class="flex items-center gap-2 pl-1 md:pl-3 pr-2 shrink-0">
+                <div class="w-8 h-8 md:w-6 md:h-6 bg-slate-900 rounded-full flex items-center justify-center text-white font-serif font-bold italic text-sm">ITE</div>
+                <span class="font-serif font-bold text-slate-900 text-lg tracking-tight">Portfolio.</span>
+            </div>
+            <div class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Home</a>
+                <a href="narrative.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Narrative</a>
+                <a href="gallery.html" class="bg-slate-900 text-white text-sm font-medium px-5 py-2 rounded-full transition-colors hover:bg-slate-800 shadow-md">Gallery</a>
+                <a href="reflection.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Reflections</a>
+                <a href="closing.html" class="text-sm text-slate-500 hover:text-slate-900 px-3 py-2 transition-colors font-medium">Closing</a>
+            </div>
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-900 focus:outline-none">
+                <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="hidden w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden absolute top-full mt-3 flex-col bg-white/95 backdrop-blur-md border border-slate-100 shadow-xl rounded-2xl w-[95%] overflow-hidden">
+            <a href="index.html" class="block px-6 py-4 text-slate-600 font-medium border-b border-slate-100 hover:bg-slate-50">Home</a>
+            <a href="narrative.html" class="block px-6 py-4 text-slate-600 font-medium border-b border-slate-100 hover:bg-slate-50">Narrative</a>
+            <a href="gallery.html" class="block px-6 py-4 text-slate-900 font-bold bg-slate-50/50 border-b border-slate-100">Gallery</a>
+            <a href="reflection.html" class="block px-6 py-4 text-slate-600 font-medium border-b border-slate-100 hover:bg-slate-50">Reflections</a>
+            <a href="closing.html" class="block px-6 py-4 text-slate-600 font-medium hover:bg-slate-50">Closing</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-40 pb-20 px-4 md:px-8 min-h-screen">
+
+        <!-- Header -->
+        <header class="text-center mb-16 md:mb-20">
+            <h1 class="font-serif text-5xl md:text-7xl text-slate-900 mb-6">Gallery</h1>
+            <p class="text-slate-500 font-light max-w-lg mx-auto leading-relaxed text-sm md:text-base">
+                Motion and stillness. A collection of visual moments and documented experiences.
+            </p>
+        </header>
+
+        <!-- Gallery Masonry (30 Items Total) -->
+        <div class="max-w-6xl mx-auto columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+
+            <!-- Item 1: Vertical Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[3/4] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/1.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 1</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Bus 1</span>
+                </div>
+            </div>
+
+            <!-- Item 2: Square Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-square overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/2.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 2</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Church</span>
+                </div>
+            </div>
+
+            <!-- Item 3: VIDEO (Horizontal) -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[16/9] overflow-hidden rounded-xl mb-2 bg-slate-900 relative">
+                    <video class="w-full h-full object-cover" controls muted playsinline poster="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600&q=80">
+                        <source src="https://videos.pexels.com/video-files/3252467/3252467-hd_1280_720_25fps.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 3</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Motion Study</span>
+                </div>
+            </div>
+
+            <!-- Item 4: Tall Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[2/3] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/3.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 4</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Way to Basilica Minore del Sto. Nino</span>
+                </div>
+            </div>
+
+            <!-- Item 5: Square Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-square overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/4.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 5</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Magellan's Cross</span>
+                </div>
+            </div>
+
+            <!-- Item 6: Wide Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[16/9] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/6.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1664575602276-acd073f104c1?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 6</span>
+                    <span class="font-serif italic text-slate-600 text-xs">San Pedro Port</span>
+                </div>
+            </div>
+
+            <!-- Item 7: VIDEO (Vertical) -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[9/16] overflow-hidden rounded-xl mb-2 bg-slate-900">
+                    <video class="w-full h-full object-cover" controls muted playsinline poster="gallery/33.mp4">
+                        <source src="gallery/33.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 7</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Soundtrip</span>
+                </div>
+            </div>
+
+            <!-- Item 8: Tall Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[2/3] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/5.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1555421689-d68471e189f2?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 8</span>
+                    <span class="font-serif italic text-slate-600 text-xs">SM Seaside Cebu</span>
+                </div>
+            </div>
+
+            <!-- Item 9: Square Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-square overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/7.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 9</span>
+                    <span class="font-serif italic text-slate-600 text-xs">San Pedro Port Check In</span>
+                </div>
+            </div>
+
+            <!-- Item 10: Horizontal Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[4/3] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/8.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1504384308090-c54be385263d?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 10</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Selfie with Sir Koi</span>
+                </div>
+            </div>
+
+            <!-- Item 11: VIDEO (Square) -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-square overflow-hidden rounded-xl mb-2 bg-slate-900">
+                    <video class="w-full h-full object-cover" controls muted playsinline poster="gallery/34.mp4">
+                        <source src="gallery/34.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 11</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Soundtrip</span>
+                </div>
+            </div>
+
+            <!-- Item 12: Wide Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[16/9] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/10.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 12</span>
+                    <span class="font-serif italic text-slate-600 text-xs">OTW to Cebu Pier 5 for docking</span>
+                </div>
+            </div>
+
+            <!-- Item 13: Square Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-square overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/11.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 13</span>
+                    <span class="font-serif italic text-slate-600 text-xs">CCLEX</span>
+                </div>
+            </div>
+
+            <!-- Item 14: VIDEO (Tall) -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[2/3] overflow-hidden rounded-xl mb-2 bg-slate-900">
+                    <video class="w-full h-full object-cover" controls muted playsinline poster="gallery/32.mp4">
+                        <source src="gallery/32.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 14</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Soundtrip</span>
+                </div>
+            </div>
+
+            <!-- Item 15: Horizontal Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[4/3] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/13.png" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 15</span>
+                    <span class="font-serif italic text-slate-600 text-xs">World Tech</span>
+                </div>
+            </div>
+
+            <!-- Item 16: Vertical Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[3/4] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/14.png" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 16</span>
+                    <span class="font-serif italic text-slate-600 text-xs">My TV Cebu</span>
+                </div>
+            </div>
+
+            <!-- Item 17: Square Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-square overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/15.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 17</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Lapu Lapu Statue</span>
+                </div>
+            </div>
+
+            <!-- Item 18: VIDEO (Wide) -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[16/9] overflow-hidden rounded-xl mb-2 bg-slate-900">
+                    <video class="w-full h-full object-cover" controls muted playsinline poster="gallery/35.mp4">
+                        <source src="gallery/35.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 18</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Night view at Eon Hotel</span>
+                </div>
+            </div>
+
+            <!-- Item 19: Tall Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[2/3] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/16.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1481487484168-9b995ecc1679?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 19</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Lapu Lapu Heritage</span>
+                </div>
+            </div>
+
+            <!-- Item 20: Horizontal Image -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[4/3] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/18.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80'">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 20</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Lapu Lapu Heritage</span>
+                </div>
+            </div>
+
+            <!-- START OF NEW ITEMS (21-30) -->
+
+            <!-- Item 21: Vertical -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[3/4] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=600&q=80" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 21</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Urban Solitude</span>
+                </div>
+            </div>
+
+            <!-- Item 22: Square -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-square overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/12.png" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 22</span>
+                    <span class="font-serif italic text-slate-600 text-xs">White Brick</span>
+                </div>
+            </div>
+
+            <!-- Item 23: Wide -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[16/9] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/24.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 23</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Heritage of Cebu Monument</span>
+                </div>
+            </div>
+
+            <!-- Item 24: Tall -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[2/3] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/25.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 24</span>
+                    <span class="font-serif italic text-slate-600 text-xs">OTW to pass CCLEX</span>
+                </div>
+            </div>
+
+            <!-- Item 25: Horizontal -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[4/3] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/26.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 25</span>
+                    <span class="font-serif italic text-slate-600 text-xs">IT Park</span>
+                </div>
+            </div>
+
+            <!-- Item 26: Square -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-square overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/31.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 26</span>
+                    <span class="font-serif italic text-slate-600 text-xs">White Brick Arts</span>
+                </div>
+            </div>
+
+            <!-- Item 27: Vertical -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[3/4] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/30.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 27</span>
+                    <span class="font-serif italic text-slate-600 text-xs">White Brick Arts</span>
+                </div>
+            </div>
+
+            <!-- Item 28: Wide -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[16/9] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/29.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 28</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Morning view at Eon Soho Hotel</span>
+                </div>
+            </div>
+
+            <!-- Item 29: Tall -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[2/3] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/28.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 29</span>
+                    <span class="font-serif italic text-slate-600 text-xs">San Pedro Port</span>
+                </div>
+            </div>
+
+            <!-- Item 30: Horizontal -->
+            <div class="break-inside-avoid bg-white p-2 pb-3 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-500 group border border-slate-50">
+                <div class="aspect-[4/3] overflow-hidden rounded-xl mb-2 bg-slate-100">
+                    <img src="gallery/27.jpg" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-end px-2">
+                    <span class="text-[9px] font-bold tracking-widest text-slate-300 uppercase">Fig. 30</span>
+                    <span class="font-serif italic text-slate-600 text-xs">Trans Asia Ferry</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-32 pb-8">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-slate-300 uppercase">
+                St. Anthony's College • ITE 101 Portfolio • 2025
+            </p>
+        </footer>
+
+    </main>
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+
+</html>
